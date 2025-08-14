@@ -1,0 +1,235 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Dialect IR",
+  "type": "object",
+  "required": [
+    "unitType",
+    "name",
+    "statements"
+  ],
+  "properties": {
+    "unitType": {
+      "type": "string",
+      "enum": [
+        "Procedure",
+        "Function",
+        "Package"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "params": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "IN",
+              "OUT",
+              "INOUT"
+            ],
+            "default": "IN"
+          },
+          "nullable": {
+            "type": "boolean",
+            "default": true
+          }
+        }
+      }
+    },
+    "variables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "initial": {}
+        }
+      }
+    },
+    "statements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "Assign",
+              "If",
+              "Case",
+              "While",
+              "For",
+              "Call",
+              "Raise",
+              "Select",
+              "Insert",
+              "Update",
+              "Delete",
+              "CursorOpen",
+              "CursorFetch",
+              "CursorClose",
+              "Commit",
+              "Rollback"
+            ]
+          },
+          "target": {
+            "type": "string"
+          },
+          "value": {},
+          "condition": {
+            "type": "string"
+          },
+          "branches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "when",
+                "statements"
+              ],
+              "properties": {
+                "when": {},
+                "statements": {
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "loopVar": {
+            "type": "string"
+          },
+          "range": {
+            "type": "object",
+            "properties": {
+              "from": {},
+              "to": {}
+            }
+          },
+          "call": {
+            "type": "string"
+          },
+          "args": {
+            "type": "array"
+          },
+          "sql": {
+            "type": "string"
+          },
+          "into": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cursorName": {
+            "type": "string"
+          },
+          "errorCode": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assumptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "semantics": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "mapsTo": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "transactionHints": {
+      "type": "object",
+      "properties": {
+        "requiresNew": {
+          "type": "boolean"
+        },
+        "isolation": {
+          "type": "string"
+        },
+        "readOnly": {
+          "type": "boolean"
+        }
+      }
+    },
+    "typeMap": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "dialect": {
+            "type": "string"
+          },
+          "java": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "errorMap": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "dialect": {
+            "type": "string"
+          },
+          "java": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,68 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'com.github.spotbugs' version '6.0.26'
+    id 'pmd'
+}
+
+group = 'com.example'
+version = '0.1.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.17.2'
+    implementation 'com.github.erosb:everit-json-schema:1.14.5'
+    implementation 'org.json:json:20240303' // требуется этой библиотеке
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    // GigaChat Java SDK
+    implementation 'chat.giga:gigachat-java:0.1.10'
+    // (SDK сам притянет gigachat-http-client и JDK transport)
+    implementation 'io.github.cdimascio:dotenv-java:3.0.0'
+}
+
+application {
+    mainClass = 'com.example.migrator.Main'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+test {
+    useJUnitPlatform()
+}
+
+spotbugs {
+    // enum'ы вместо строк
+//    effort = Effort.MAX
+//    reportLevel = Confidence.LOW
+    // можно зафиксировать версию движка spotbugs, если нужно:
+    // toolVersion = '4.8.6'
+}
+
+pmd {
+    consoleOutput = true
+    toolVersion = '7.0.0'
+    rulesMinimumPriority = 5
+}
+
+
+
+
+tasks.withType(com.github.spotbugs.snom.SpotBugsTask).configureEach {
+    // Важно: именно .set(<ENUM.CONSTANT>), а не присваивание и не класс
+    reports {
+        // Новый API отчётов в 6.x
+        html.required.set(true)
+        html.outputLocation.set(file("$buildDir/reports/spotbugs/spotbugs.html"))
+
+        // Если не нужны другие форматы:
+        xml.required.set(false)
+        sarif.required.set(false)
+    }
+}

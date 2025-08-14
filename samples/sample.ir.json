@@ -1,0 +1,27 @@
+{
+  "irVersion": "1.0",
+  "unitType": "Procedure",
+  "name": "pay_salary",
+  "params": [
+    {"name":"emp_id","type":"NUMBER","direction":"IN","nullable":false},
+    {"name":"amount","type":"NUMBER","direction":"IN","nullable":false}
+  ],
+  "statements": [
+    {
+      "kind": "Update",
+      "sql": "UPDATE employees SET balance = balance + :amount WHERE id = :emp_id",
+      "args": ["amount","emp_id"]
+    },
+    {
+      "kind": "Insert",
+      "sql": "INSERT INTO payments(emp_id,amount,paid_at) VALUES(:emp_id,:amount,NOW())",
+      "args": ["emp_id","amount"]
+    },
+    { "kind": "Commit" }
+  ],
+  "exceptions": [
+    {"name":"ANY_ERROR","mapsTo":"java.lang.Exception"}
+  ],
+  "transactionHints": {"requiresNew": false, "readOnly": false},
+  "typeMap": [{"dialect":"NUMBER","java":"java.math.BigDecimal"}]
+}

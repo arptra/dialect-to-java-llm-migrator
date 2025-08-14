@@ -1,0 +1,9 @@
+PROCEDURE pay_salary(emp_id IN NUMBER, amount IN NUMBER) IS
+  BEGIN
+    UPDATE employees SET balance = balance + amount WHERE id = emp_id;
+    INSERT INTO payments(emp_id, amount, paid_at) VALUES(emp_id, amount, NOW());
+    COMMIT;
+  EXCEPTION WHEN ANY_ERROR THEN
+    ROLLBACK;
+    RAISE;
+  END;
