@@ -1,0 +1,111 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Dialect IR",
+  "type": "object",
+  "required": [
+    "unitType",
+    "name",
+    "statements"
+  ],
+  "properties": {
+    "irVersion": {
+      "type": "string"
+    },
+    "meta": {
+      "type": "object"
+    },
+    "unitType": {
+      "type": "string",
+      "enum": [
+        "Procedure",
+        "Function",
+        "Package"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "params": {
+      "type": "array"
+    },
+    "variables": {
+      "type": "array"
+    },
+    "statements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "Assign",
+              "If",
+              "Case",
+              "While",
+              "For",
+              "Call",
+              "Raise",
+              "Select",
+              "Insert",
+              "Update",
+              "Delete",
+              "CursorOpen",
+              "CursorFetch",
+              "CursorClose",
+              "Commit",
+              "Rollback"
+            ]
+          },
+          "sql": {
+            "type": "string"
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "into": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "branches": {
+            "type": "array"
+          },
+          "loopVar": {
+            "type": "string"
+          },
+          "assumptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "semantics": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "exceptions": {
+      "type": "array"
+    },
+    "transactionHints": {
+      "type": "object"
+    },
+    "typeMap": {
+      "type": "array"
+    },
+    "errorMap": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": false
+}
