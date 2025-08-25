@@ -19,7 +19,7 @@ public final class UnifiedDiffApplier {
                 i++; continue;
             }
             if (l.startsWith("@@")) {
-                Matcher m = Pattern.compile("@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@.*").matcher(l);
+                Matcher m = Pattern.compile("@@ -\\d+(?:,\\d+)? \\+(\\d+)(?:,(\\d+))? @@.*").matcher(l);
                 if (!m.matches()) { i++; continue; }
                 int newLine = Integer.parseInt(m.group(1)) - 1;
                 i++;
